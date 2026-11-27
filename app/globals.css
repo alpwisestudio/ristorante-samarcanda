@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* Colori del locale: zafferano e peperoncino dal logo, arancio dal muro del cortile,
+   legno dei tavoli, telo dei tendaggi sul soffitto, oro delle colonne. */
+:root {
+  --zafferano: #daa423;
+  --peperoncino: #de521e;
+  --peperoncino-scuro: #c2410f;
+  --muro: #e08a2e;
+  --legno: #2a170d;
+  --legno-2: #3a2216;
+  --telo: #f5efe3;
+  --oro: #b59356;
+}
+
+@theme inline {
+  --color-zafferano: var(--zafferano);
+  --color-peperoncino: var(--peperoncino);
+  --color-muro: var(--muro);
+  --color-legno: var(--legno);
+  --color-legno-2: var(--legno-2);
+  --color-telo: var(--telo);
+  --color-oro: var(--oro);
+  --font-display: var(--font-gloock), Georgia, serif;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+}
+
+html { background: var(--legno); scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { font-family: var(--font-sans); color: var(--telo); font-size: 17px; line-height: 1.55; }
+@media (min-width: 900px) { body { font-size: 18px; } }
+:focus-visible { outline: 3px solid var(--zafferano); outline-offset: 3px; }
+.on-telo :focus-visible { outline-color: var(--legno); }
+
+@layer components {
+  .display { font-family: var(--font-display); font-weight: 400; letter-spacing: -.01em; }
+  .wrap { max-width: 1240px; margin-inline: auto; padding-inline: 20px; }
+  @media (min-width: 900px) { .wrap { padding-inline: 48px; } }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 14px; font-weight: 700; text-decoration: none; padding: 13px 22px; transition: background-color .15s; }
+  .btn-peperoncino { background: var(--peperoncino); color: #fff; }
+  .btn-peperoncino:hover:not(:disabled) { background: var(--peperoncino-scuro); }
+  .btn-telo { background: var(--telo); color: var(--legno); }
+  .btn-telo:hover { background: #fff; }
+  .btn-linea { border: 1.5px solid currentColor; }
+  .btn-linea:hover { background: rgb(245 239 227 / .1); }
+
+  /* il form di prenotazione: un telo chiaro */
+  .book-card { background: var(--telo); color: var(--legno); border-radius: 22px; padding: 20px; box-shadow: 0 30px 60px -30px rgb(0 0 0 / .6); }
+  @media (min-width: 900px) { .book-card { padding: 26px; } }
+  .campo { display: block; font-size: 13px; font-weight: 600; color: #7a5a3c; margin-bottom: 6px; }
+  .chip { display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid #d9cdb8; border-radius: 999px; padding: 6px 12px; font-weight: 600; font-size: 15px; line-height: 1.2; background: #fff; color: var(--legno); transition: background-color .15s, border-color .15s; }
+  .chip:hover { border-color: var(--legno); }
+  .chip-on { background: var(--legno); border-color: var(--legno); color: var(--telo); }
+  .chip-zafferano { background: var(--zafferano); border-color: var(--zafferano); }
+  .book-card .chip { border-radius: 12px; }
+  .input { display: block; border: 1.5px solid #d9cdb8; border-radius: 12px; background: #fff; padding: 7px 12px; }
+  .input span { display: block; font-size: 12px; color: #7a5a3c; }
+  .input input { width: 100%; font-weight: 600; outline: none; background: transparent; }
+  .input:focus-within { border-color: var(--legno); }
+
+  /* festone: il bordo dei teli bianchi del soffitto */
+  .festone { height: 34px; background-repeat: repeat-x; background-position: top; background-size: 120px 34px; }
+  .festone-telo { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 34'%3E%3Cpath d='M0 0H120Q90 34 60 34Q30 34 0 0Z' fill='%23F5EFE3'/%3E%3C/svg%3E"); }
+  .festone-legno2 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 34'%3E%3Cpath d='M0 0H120Q90 34 60 34Q30 34 0 0Z' fill='%233A2216'/%3E%3C/svg%3E"); }
+}
+
+/* ---------- Animazioni ----------
+   Un solo momento all'apertura: la sala si avvicina piano e il telo del form scende.
+   Poi le sezioni compaiono allo scroll. Tutto spento con "riduci movimento". */
+@media (prefers-reduced-motion: no-preference) {
+  .sala-foto { animation: avvicina 2.4s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes avvicina { from { transform: scale(1.12); filter: brightness(.55); } }
+
+  .sale { animation: sale .8s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, .6s); }
+  @keyframes sale { from { opacity: 0; transform: translateY(18px); } }
+
+  /* il festone ondeggia appena quando entra, come un telo */
+  .js .festone[data-reveal] { transform-origin: top; transform: scaleY(.2); opacity: 1; transition: transform 1.1s cubic-bezier(.3,1.6,.5,1); }
+  .js .festone[data-reveal].is-visible { transform: none; }
+
+  .pallino { position: relative; }
+  .pallino::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit; animation: pulsa 2s ease-out infinite; }
+  @keyframes pulsa { to { transform: scale(3); opacity: 0; } }
+
+  .js [data-reveal]:not(.festone) { opacity: 0; transform: translateY(26px); transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0s); }
+  .js [data-reveal]:not(.festone).is-visible { opacity: 1; transform: none; }
+
+  .riga-in { animation: sale .45s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(min(var(--i), 14) * 22ms); }
+
+  .btn { transition: background-color .15s, transform .2s cubic-bezier(.3,1.5,.5,1); }
+  .btn:hover:not(:disabled) { transform: translateY(-2px); }
+
+  .js .barra { transform: translateY(170%); transition: transform .5s cubic-bezier(.3,1.3,.5,1); }
+  .js .barra.su { transform: none; }
+}
