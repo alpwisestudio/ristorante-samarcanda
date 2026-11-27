@@ -10,12 +10,12 @@ const Ctx = createContext<{ lang: Lang; set: (l: Lang) => void }>({ lang: "it", 
 export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLang] = useState<Lang>("it");
   useEffect(() => {
-    const id = requestAnimationFrame(() => {
+    const id = setTimeout(() => {
       const saved = localStorage.getItem("lang");
       if (saved === "en" || saved === "it") setLang(saved);
       else if (!navigator.language.toLowerCase().startsWith("it")) setLang("en");
     });
-    return () => cancelAnimationFrame(id);
+    return () => clearTimeout(id);
   }, []);
   useEffect(() => {
     document.documentElement.lang = lang;

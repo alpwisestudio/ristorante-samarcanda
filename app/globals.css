@@ -46,7 +46,7 @@ body { font-family: var(--font-sans); color: var(--telo); font-size: 17px; line-
   .btn-linea:hover { background: rgb(245 239 227 / .1); }
 
   /* il form di prenotazione: un telo chiaro */
-  .book-card { background: var(--telo); color: var(--legno); border-radius: 22px; padding: 20px; box-shadow: 0 30px 60px -30px rgb(0 0 0 / .6); }
+  .book-card { background: var(--telo); color: var(--legno); border-radius: 22px; padding: 20px; overflow: hidden; box-shadow: 0 30px 60px -30px rgb(0 0 0 / .6); }
   @media (min-width: 900px) { .book-card { padding: 26px; } }
   .campo { display: block; font-size: 13px; font-weight: 600; color: #7a5a3c; margin-bottom: 6px; }
   .chip { display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid #d9cdb8; border-radius: 999px; padding: 6px 12px; font-weight: 600; font-size: 15px; line-height: 1.2; background: #fff; color: var(--legno); transition: background-color .15s, border-color .15s; }
@@ -54,6 +54,14 @@ body { font-family: var(--font-sans); color: var(--telo); font-size: 17px; line-
   .chip-on { background: var(--legno); border-color: var(--legno); color: var(--telo); }
   .chip-zafferano { background: var(--zafferano); border-color: var(--zafferano); }
   .book-card .chip { border-radius: 12px; }
+  /* opzioni del form: grandi da toccare */
+  .opt { display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid #ddd0ba; border-radius: 12px; background: #fff; color: var(--legno); font-weight: 600; transition: background-color .15s, border-color .15s, color .15s; }
+  .opt:hover:not(:disabled) { border-color: var(--legno); }
+  .opt:disabled { opacity: .35; cursor: not-allowed; }
+  .opt-on, .opt-on:hover { background: var(--legno); border-color: var(--legno); color: var(--telo); }
+  .field { width: 100%; height: 48px; border: 1.5px solid #ddd0ba; border-radius: 12px; background: #fff; padding: 0 14px; font-size: 16px; font-weight: 500; color: var(--legno); outline: none; }
+  .field:focus { border-color: var(--legno); box-shadow: 0 0 0 3px rgb(218 164 35 / .35); }
+  .field::placeholder { color: #b3a088; }
   .input { display: block; border: 1.5px solid #d9cdb8; border-radius: 12px; background: #fff; padding: 7px 12px; }
   .input span { display: block; font-size: 12px; color: #7a5a3c; }
   .input input { width: 100%; font-weight: 600; outline: none; background: transparent; }
@@ -94,3 +102,13 @@ body { font-family: var(--font-sans); color: var(--telo); font-size: 17px; line-
   .js .barra { transform: translateY(170%); transition: transform .5s cubic-bezier(.3,1.3,.5,1); }
   .js .barra.su { transform: none; }
 }
+
+/* caroselli da scorrere col dito sul telefono: senza barra */
+.scorri { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.scorri::-webkit-scrollbar { display: none; }
+.book-card .overflow-x-auto { scrollbar-width: none; }
+.book-card .overflow-x-auto::-webkit-scrollbar { display: none; }
+
+/* i giorni scorrono di lato: una sfumatura a destra dice che ce ne sono altri */
+.giorni { scrollbar-width: none; mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.giorni::-webkit-scrollbar { display: none; }

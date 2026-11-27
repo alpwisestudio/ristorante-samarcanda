@@ -31,24 +31,30 @@ export default function Home() {
         <section className="relative flex min-h-[100svh] items-end overflow-hidden md:min-h-[860px]">
           <Image src="/img/sala-tendaggi.jpg" alt="La sala del Samarcanda con i teli bianchi sul soffitto e le colonne dorate" fill priority sizes="100vw" className="sala-foto object-cover object-[60%_30%]" />
           <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgb(42_23_13/.6)_0%,rgb(42_23_13/.42)_30%,rgb(42_23_13/.72)_58%,var(--legno)_100%)]" />
-          <div className="wrap relative z-10 grid w-full gap-7 pb-9 pt-28 md:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)] md:items-end md:gap-14 md:pb-16">
+          <div className="wrap relative z-10 grid w-full gap-7 pb-10 pt-28 md:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)] md:items-end md:gap-14 md:pb-16">
             <div>
               <h1 className="display sale text-[clamp(56px,14vw,136px)] leading-[.92] md:text-[min(7vw,112px)]" style={d(0.3)}>Samarcanda</h1>
               <p className="sale mt-4 max-w-[30ch] text-[19px] text-telo/95 md:text-[21px]" style={d(0.55)}>
                 <T it="Pizza, carne e pesce sotto i teli della nostra sala. A due passi da Malpensa." en="Pizza, grill and seafood under the drapes of our dining room. Just by Malpensa." />
               </p>
-              <p className="sale mt-1.5 text-[15px] text-oro" style={d(0.65)}>
-                <T it="Italian restaurant & lounge bar, a short walk from the Malpensa hotels." en="Ristorante italiano e lounge bar a Case Nuove." />
-              </p>
               <div className="sale mt-5 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-telo/85" style={d(0.75)}>
                 <span>{shop.street}, Case Nuove</span>
                 <OpenStatus />
               </div>
+              <div className="sale mt-7 grid grid-cols-2 gap-2.5 md:hidden" style={d(0.9)}>
+                <a href="#prenota" className="btn btn-peperoncino whitespace-nowrap px-3 py-4 text-[16px]"><T it="Prenota un tavolo" en="Book a table" /></a>
+                <a href="#menu" className="btn btn-linea whitespace-nowrap px-3 py-4 text-[16px]"><T it="Guarda il menù" en="See the menu" /></a>
+              </div>
             </div>
-            <div id="prenota" className="sale min-w-0 scroll-mt-6" style={d(0.9)}>
+            <div className="sale hidden min-w-0 md:block" style={d(0.9)}>
               <BookForm />
             </div>
           </div>
+        </section>
+
+        {/* Sul telefono il form ha una sezione tutta sua, sotto la foto */}
+        <section id="prenota" className="scroll-mt-3 px-3 pb-10 md:hidden">
+          <BookForm />
         </section>
 
         {/* Menù: alcuni piatti fotografati e poi tutto il menù, cercabile */}
@@ -61,11 +67,11 @@ export default function Home() {
                 en={<>Starters, pasta, grilled meat, almost fifty pizzas and a bar with cocktails and draught beer. <span className="text-[#8c6a46]">Wholemeal dough for €1 extra.</span></>}
               />
             </p>
-            <div className="mt-10 grid gap-7 md:grid-cols-2 md:gap-x-14 md:gap-y-9 lg:grid-cols-3">
+            <div className="scorri -mx-5 mt-8 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-3 md:mx-0 md:mt-10 md:grid md:grid-cols-2 md:gap-x-14 md:gap-y-9 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
               {featured.map((f, i) => (
-                <article key={f.name} data-reveal style={d((i % 3) * 0.08)} className="grid grid-cols-[96px_1fr] items-center gap-4 md:grid-cols-[120px_1fr]">
-                  <Image src={f.img} alt={f.name} width={240} height={240} className="aspect-square w-full rounded-full object-cover" />
-                  <div>
+                <article key={f.name} data-reveal style={d((i % 3) * 0.08)} className="w-[68%] shrink-0 snap-start md:grid md:w-auto md:grid-cols-[120px_1fr] md:items-center md:gap-4">
+                  <Image src={f.img} alt={f.name} width={400} height={400} className="aspect-square w-full rounded-[22px] object-cover md:rounded-full" />
+                  <div className="mt-3 md:mt-0">
                     <h3 className="font-semibold leading-snug">{f.name}</h3>
                     <p className="mt-0.5 text-[15px] leading-snug text-[#6b5240]"><T it={f.note.it} en={f.note.en} /></p>
                     <p className="display mt-1.5 text-[22px] text-peperoncino">{f.price} €</p>
@@ -95,13 +101,13 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <div className="grid gap-3.5 md:grid-cols-[1.3fr_1fr] md:grid-rows-[270px_270px]">
+            <div className="scorri -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-[1.3fr_1fr] md:grid-rows-[270px_270px] md:gap-3.5 md:overflow-visible md:px-0 md:pb-0">
               {[
-                { src: "/img/cortile.jpg", alt: "Il cortile con la tenda e le sedie gialle", it: "Il cortile", en: "The courtyard", cls: "aspect-[4/3] md:row-span-2 md:aspect-auto" },
-                { src: "/img/spine.jpg", alt: "Le spine della birra intagliate nel bambù", it: "Birre alla spina", en: "Draught beer", cls: "aspect-[4/3] md:aspect-auto" },
-                { src: "/img/tagliere.jpg", alt: "Tagliere di salumi e formaggi", it: "Salumi e formaggi nostrani, 12 €", en: "Local cured meats and cheeses, €12", cls: "aspect-[4/3] md:aspect-auto" },
+                { src: "/img/cortile.jpg", alt: "Il cortile con la tenda e le sedie gialle", it: "Il cortile", en: "The courtyard", cls: "aspect-[4/5] md:row-span-2 md:aspect-auto" },
+                { src: "/img/spine.jpg", alt: "Le spine della birra intagliate nel bambù", it: "Birre alla spina", en: "Draught beer", cls: "aspect-[4/5] md:aspect-auto" },
+                { src: "/img/tagliere.jpg", alt: "Tagliere di salumi e formaggi", it: "Salumi e formaggi nostrani, 12 €", en: "Local cured meats and cheeses, €12", cls: "aspect-[4/5] md:aspect-auto" },
               ].map((p, i) => (
-                <figure key={p.src} data-reveal style={d(i * 0.1)} className={`relative overflow-hidden rounded-[18px] ${p.cls}`}>
+                <figure key={p.src} data-reveal style={d(i * 0.1)} className={`relative w-[80%] shrink-0 snap-start overflow-hidden rounded-[18px] md:w-auto ${p.cls}`}>
                   <Image src={p.src} alt={p.alt} fill sizes="(min-width: 900px) 40vw, 100vw" className="object-cover" />
                   <figcaption className="absolute bottom-3 left-3 rounded-lg bg-legno/80 px-3 py-1.5 text-[13px]"><T it={p.it} en={p.en} /></figcaption>
                 </figure>
@@ -111,18 +117,18 @@ export default function Home() {
         </section>
 
         {/* Recensioni vere, con nome e fonte */}
-        <section className="bg-legno-2 py-20">
+        <section className="bg-legno-2 py-16 md:py-20">
           <div className="wrap">
             <h2 data-reveal className="display text-[clamp(40px,8vw,68px)] leading-none"><T it="Chi è passato di qui" en="What guests say" /></h2>
-            <div className="mt-9 grid gap-8 md:grid-cols-3 md:gap-10">
+            <div className="scorri -mx-5 mt-8 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 md:mx-0 md:mt-9 md:grid md:grid-cols-3 md:gap-10 md:overflow-visible md:px-0">
               {reviews.map((r, i) => (
-                <blockquote key={r.who} data-reveal style={d(i * 0.1)} className="border-l-[3px] border-zafferano pl-5">
-                  <p className="display text-[21px] leading-[1.35]">&ldquo;{r.text}&rdquo;</p>
+                <blockquote key={r.who} data-reveal style={d(i * 0.1)} className="w-[85%] shrink-0 snap-start rounded-[18px] bg-legno p-5 md:w-auto md:rounded-none md:border-l-[3px] md:border-zafferano md:bg-transparent md:p-0 md:pl-5">
+                  <p className="display text-[20px] leading-[1.35] md:text-[21px]">&ldquo;{r.text}&rdquo;</p>
                   <footer className="mt-3 text-sm text-oro">{r.who} · {r.where}</footer>
                 </blockquote>
               ))}
             </div>
-            <div data-reveal className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-[15px] text-telo/85">
+            <div data-reveal className="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-[15px] text-telo/85 md:mt-10">
               {ratings.map((r) => (
                 <span key={r.score}><b className="display mr-1.5 text-[32px] font-normal text-telo">{r.score}</b><T it={r.it} en={r.en} /></span>
               ))}
